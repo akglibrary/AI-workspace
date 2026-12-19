@@ -1,0 +1,65 @@
+{
+	"diffEditor.renderSideBySide": true,
+	"diffEditor.useInlineViewWhenSpaceIsLimited": false,	
+	"php-cs-fixer.executablePath": "${workspaceFolder}/vendor/bin/php-cs-fixer",
+	"php-cs-fixer.allowRisky": true,
+	"php-cs-fixer.config": ".php-cs-fixer.dist.php",
+	"php-cs-fixer.onsave": true,
+	"[php]": {
+		"editor.defaultFormatter": "junstyle.php-cs-fixer",
+		"editor.formatOnSave": false
+	},
+	"workbench.editor.enablePreview": false,
+	"workbench.editor.enablePreviewFromQuickOpen": false,	
+	"workbench.iconTheme": "vscode-icons",
+	"window.autoDetectColorScheme": false,
+	"editor.minimap.enabled": false,
+	"files.autoSave": "afterDelay",
+	"git.scanRepositories": [
+		"*"
+	],
+	"search.exclude": {
+		"**/vendor": false,
+		"graphify-out": true,
+		"**/*.log": true
+	},
+	"cSpell.words": [
+		"Anand",
+		"Hinglish",
+		"INPUTBEHAVIOR",
+		"INPUTBEHAVIORPROPS",
+		"Mahak",
+		"reflog",
+		"Servie"
+	],
+	"workbench.colorCustomizations": {
+		"activityBar.activeBackground": "#ff3df9",
+		"activityBar.activeBorder": "#15202b",
+		"activityBar.background": "#ff3df9",
+		"activityBar.foreground": "#15202b",
+		"activityBar.inactiveForeground": "#15202b99",
+		"activityBarBadge.background": "#5d6000",
+		"activityBarBadge.foreground": "#e7e7e7",
+		"activityBarTop.activeBackground": "#ff3df9",
+		"activityBarTop.activeBorder": "#15202b",
+		"activityBarTop.background": "#ff3df9",
+		"activityBarTop.foreground": "#15202b",
+		"activityBarTop.inactiveForeground": "#15202b99",
+		"commandCenter.border": "#e7e7e799",
+		"commandCenter.foreground": "#e7e7e7",
+		"sash.hoverBorder": "#ff3df9",
+		"statusBar.background": "#ff0af7",
+		"statusBar.debuggingBackground": "#ff0af7",
+		"statusBar.debuggingForeground": "#e7e7e7",
+		"statusBar.foreground": "#e7e7e7",
+		"statusBar.inactiveBackground": "#ff0af7",
+		"statusBarItem.hoverBackground": "#ff3df9",
+		"statusBarItem.remoteBackground": "#5d6000",
+		"statusBarItem.remoteForeground": "#e7e7e7",
+		"titleBar.activeBackground": "#ff0af7",
+		"titleBar.activeForeground": "#e7e7e7",
+		"titleBar.inactiveBackground": "#ff0af799",
+		"titleBar.inactiveForeground": "#e7e7e799"
+	},
+	"peacock.color": "#ff0af7"
+}
