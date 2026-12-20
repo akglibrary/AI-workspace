@@ -14,7 +14,7 @@ A route is one door into the project: one method and one path, like `POST /order
 
 ## Study each route
 
-Do not guess from the route name. Use the graph to find the chain, then read only the files in it:
+Do not guess from the route name. Find the chain from the entry files, then read only the files in it:
 
 1. **Route list:** the method and the path.
 2. **Middleware:** code that runs before the main code, like a login check.

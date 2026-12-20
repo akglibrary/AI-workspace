@@ -3,7 +3,7 @@ name: work-flow-docs
 description: Use ONLY when the user types /work-flow-docs. Studies the current project and creates or updates tech-debt.md, map.md (file hashes), ARCHITECTURE.md (folder and file tree) and one document per API route (business story and technical story) in a work-flow folder in the project root. Never starts on its own.
 model: haiku
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(graphify query:*), Bash(graphify path:*), Bash(graphify explain:*), Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), Bash(grep:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*)
+allowed-tools: Read, Glob, Grep, Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), Bash(grep:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*)
 ---
 
 # Work-Flow Docs
@@ -20,7 +20,6 @@ Run only when the user types `/work-flow-docs` from the project root.
 ## Tools
 
 - **Read-only tools:** `Read`, `Glob`, `Grep`, and `Bash` with `ls`, `cat`, `head`, `tail`, `wc`, `grep`, `git status`, `git log`, `git diff` and `git show`.
-- **Code graph:** `graphify query`, `graphify path` and `graphify explain`, if the project has a graph. Never run `graphify update`.
 - `Bash` with other commands: only to make and save the file hashes and the folder tree.
 - `Write` and `Edit`: only to create and fix the documents in the output folder.
 
@@ -61,7 +60,7 @@ Create a missing folder. If a file exists, update it. Never make a second copy, 
 ## Truth rules
 
 - Write only what the code proves.
-- Before you write a fact, read that file fresh from disk in this run. The graph, old memory and earlier reads can be out of date. The current file is the truth.
+- Before you write a fact, read that file fresh from disk in this run. Old memory and earlier reads can be out of date. The current file is the truth.
 - Every fact names its source file and the function or class. Example: `src/Order.php` → `createOrder()`.
 - Do not use line numbers. They change after every small edit.
 - If something is not clear, do not guess. Write `TODO: confirm` there. On a later run, replace it with the fact if the code now makes it clear.
@@ -84,14 +83,7 @@ Create a missing folder. If a file exists, update it. Never make a second copy, 
 A token is a small piece of text the AI reads or writes. More tokens means more cost.
 
 - Use shell commands for the hashes and the folder tree. Do not read files for these.
-- Use the graph first, if the project has one. The graph is a map of the code, made by the graphify tool. Its default place is `graphify-out/graph.json`.
-  - `graphify query "<route or topic>"`: find where a route starts.
-  - `graphify path "<handler>" "<model>"`: see the chain from the handler to the data.
-  - `graphify explain "<topic>"`: understand one thing, like auth.
-  - Read `graphify-out/GRAPH_REPORT.md` only when you need the big picture.
-  - The graph can be a few hours old. If it differs from a file, the file is right.
-  - Only read the graph. Never run `graphify update`.
-- No graph, or no `graphify` command: start from the entry files, such as routes and config.
+- Start from the entry files, such as routes and config.
 - Read only the files you need. Do not read a file again after you write it.
 - Do not ask the user what you can find yourself.
 - Use the Haiku model for all work. The alias `haiku` always means the newest one. If you start a sub-agent, pass `model: haiku` to it too.
@@ -102,7 +94,7 @@ Skip these at any depth, not only in the root. The hash check and the tree check
 
 - `vendor/`, `node_modules/`, `.git/`
 - Build output and cache: `dist/`, `build/`, `cache/`
-- `work-flow/` and `graphify-out/`
+- `work-flow/`
 - Lock files, such as `composer.lock` and `package-lock.json`
 - Minified files, such as `*.min.js` and `*.min.css`
 - Images, logs and database dumps
@@ -139,7 +131,6 @@ If you stopped early, say only "Already up to date". Otherwise, tell the user in
 - How many route files were created, updated, or marked as removed.
 - How many routes are still pending. If there are any, ask the user to run the skill again.
 - How many `TODO: confirm` marks are left.
-- Whether you used the graph or read the files directly.
 - Any route you could not fully trace.
 - Routes with a low score, with their file names. Low means `low_score` or less.
 
@@ -160,6 +151,5 @@ Copy `config.example.md` to the project root as `work-flow-docs.config.md`.
 | `skip_folders` | More folder names to skip everywhere | `none` |
 | `skip_in_tree` | Paths to leave out of `ARCHITECTURE.md` only. This list replaces the default one. Write `none` to leave out nothing more | The `src/*/*/` list in "What to skip" |
 | `never_read` | More files the skill must never open | `CHANGE_LOG.md, KNOWLEDGE.md` |
-| `graph_file` | Path of the code graph | `graphify-out/graph.json` |
 
 The model is not in this list. It is set by `model: haiku` at the top of this file, because a skill cannot read it from a config file.

@@ -2,7 +2,6 @@
 # Write one name on each line. It is skipped anywhere in the project.
 vendor
 work-flow
-graphify-out
 docs
 specs
 standards

@@ -15,4 +15,3 @@ Settings for the `work-flow-docs` skill. Copy this file to your project root as 
 - **skip_folders:** none
 - **skip_in_tree:** src/*/*/.ai, src/*/*/.claude, src/*/*/docs, src/*/*/.githooks, src/*/*/specs, src/*/*/standards, src/*/*/tools
 - **never_read:** CHANGE_LOG.md, KNOWLEDGE.md
-- **graph_file:** graphify-out/graph.json

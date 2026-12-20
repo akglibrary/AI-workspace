@@ -2,7 +2,7 @@
 description: Answer a prompt in the chat only. Reads files, but never writes, edits, or deletes any file.
 argument-hint: <prompt>
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(graphify query:*), Bash(graphify path:*), Bash(graphify explain:*), Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), Bash(grep:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(find:*)
+allowed-tools: Read, Glob, Grep, Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), Bash(grep:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(find:*)
 ---
 
 # Read-Only Request
@@ -28,7 +28,6 @@ $ARGUMENTS
 - `Grep`: search text inside files.
 - `Glob`: find files by name pattern.
 - `Bash`: read-only commands only, such as `ls`, `cat`, `head`, `tail`, `wc`, `find`, `grep`, `git status`, `git log`, `git diff`, `git show`.
-- `graphify`: only `graphify query`, `graphify path` and `graphify explain`, if the project has a graph. Never run `graphify update`.
 
 If `Grep` or `Glob` is not available, use `grep` or `find` with `Bash`.
 

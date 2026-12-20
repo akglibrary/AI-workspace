@@ -51,7 +51,7 @@ Run this from the project root. `SKIP` is for every check, and `SKIP_TREE` is on
 
 ```bash
 OUT=work-flow
-SKIP="vendor|node_modules|.git|graphify-out|dist|build|cache|$OUT|composer.lock|package-lock.json|*.min.*|*.log|*.sql.gz|*.dump|*.png|*.jpg|*.jpeg|*.gif|*.svg|*.ico|*.webp"
+SKIP="vendor|node_modules|.git|dist|build|cache|$OUT|composer.lock|package-lock.json|*.min.*|*.log|*.sql.gz|*.dump|*.png|*.jpg|*.jpeg|*.gif|*.svg|*.ico|*.webp"
 SKIP_TREE="src/*/*/.ai|src/*/*/.claude|src/*/*/docs|src/*/*/.githooks|src/*/*/specs|src/*/*/standards|src/*/*/tools"
 TREE=$(mktemp)
 tree -a -F --dirsfirst --noreport --matchdirs --charset=UTF-8 -I "$SKIP${SKIP_TREE:+|$SKIP_TREE}" \

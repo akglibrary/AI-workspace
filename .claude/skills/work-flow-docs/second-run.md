@@ -11,7 +11,7 @@ Change it to match the settings: `OUT`, the file endings, and one more `-o -name
 ```bash
 OUT=work-flow
 NEW=$(mktemp); OLD=$(mktemp)
-find . -type d \( -name vendor -o -name node_modules -o -name .git -o -name graphify-out \
+find . -type d \( -name vendor -o -name node_modules -o -name .git \
     -o -name dist -o -name build -o -name cache -o -name "$OUT" \) -prune \
   -o -type f \( -name '*.php' -o -name '*.py' -o -name '*.js' -o -name '*.ts' -o -name '*.sql' \
     -o -name '*.json' -o -name '*.yml' -o -name '*.yaml' -o -name '*.xml' -o -name '*.ini' \
@@ -63,7 +63,7 @@ If there is no `map.md` but some route files are there, keep them. Compare them 
 Look only at the files in the list. For each one, find:
 
 - What the file does now.
-- Which documents name it. Use the graph, or search the documents for the file name.
+- Which documents name it. Search the documents for the file name.
 
 Then:
 

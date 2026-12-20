@@ -2,7 +2,7 @@
 description: Improve the story files and remove useless content. Asks Accept or Deny before every change.
 model: opus
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(graphify query:*), Bash(graphify path:*), Bash(graphify explain:*), Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), Bash(grep:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(find:*), Edit(story/**)
+allowed-tools: Read, Glob, Grep, Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), Bash(grep:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(find:*), Edit(story/**)
 ---
 
 # Story Cleanup
@@ -20,7 +20,6 @@ Run only when the user types `/story-cleanup`.
 ## Tools
 
 - **Read-only tools:** `Read`, `Glob`, `Grep`, and `Bash` with `ls`, `cat`, `head`, `tail`, `wc`, `grep`, `git status`, `git log`, `git diff` and `git show`.
-- **Code graph:** `graphify query`, `graphify path` and `graphify explain`, if the project has a graph. Never run `graphify update`.
 - `Bash` with `find`: to find the story files. Never with `-delete` or `-exec`.
 - `Edit`: to change the story files, only after `Accept`.
 - `AskUserQuestion`: to ask `Accept` or `Deny`.

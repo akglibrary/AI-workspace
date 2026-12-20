@@ -3,7 +3,7 @@ name: mail-writer
 description: Turns rough notes (Hindi, Hinglish or English) into a clear, professional work mail in English, plus the same mail in Hindi. Writes new mails and replies. Asks for a tone first. Use when the user types /mail-writer, or asks to write, draft, reply to or fix a work mail, such as "mail likho", "client ko mail bhejna hai", "write a mail to the BA". Covers bug report, CR status, deployment notice, estimate, clarification, delay or blocker, follow-up and meeting summary. Only drafts the mail in chat. Never sends it.
 argument-hint: "[tone] [rough notes, and who the mail is for]"
 model: haiku
-allowed-tools: Read, Glob, Grep, Bash(graphify query:*), Bash(graphify path:*), Bash(graphify explain:*), Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), Bash(grep:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*)
+allowed-tools: Read, Glob, Grep, Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), Bash(grep:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*)
 ---
 
 # Mail Writer
@@ -21,7 +21,6 @@ If this is a mail you wrote earlier in this chat, with changes by the user, it i
 ## Tools
 
 - **Read-only tools:** `Read`, `Glob`, `Grep`, and `Bash` with `ls`, `cat`, `head`, `tail`, `wc`, `grep`, `git status`, `git log`, `git diff` and `git show`.
-- **Code graph:** `graphify query`, `graphify path` and `graphify explain`, if the project has a graph. Never run `graphify update`.
 - `AskUserQuestion`: to ask for the tone and missing details.
 - `Edit`: only to add a rule to the style file, after the user says yes.
 - Use no other tool. For what you may read, see "Limits".

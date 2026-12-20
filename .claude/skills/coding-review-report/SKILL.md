@@ -3,7 +3,7 @@ name: coding-review-report
 description: Use ONLY when the user types /coding-review-report. Asks what to do, then applies the selected coding rules to the code, or reviews the files that changed on the current git branch and writes coding_review.md in the project root, or answers a question in the chat without changing anything. Never starts on its own.
 model: haiku
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(graphify query:*), Bash(graphify path:*), Bash(graphify explain:*), Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), Bash(grep:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*)
+allowed-tools: Read, Glob, Grep, Bash(ls:*), Bash(cat:*), Bash(head:*), Bash(tail:*), Bash(wc:*), Bash(grep:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*)
 ---
 
 # Coding Review Report
@@ -15,7 +15,6 @@ Run only when the user types `/coding-review-report`.
 ## Tools
 
 - **Read-only tools:** `Read`, `Glob`, `Grep`, and `Bash` with `ls`, `cat`, `head`, `tail`, `wc`, `grep`, `git status`, `git log`, `git diff` and `git show`.
-- **Code graph:** `graphify query`, `graphify path` and `graphify explain`, if the project has a graph. Never run `graphify update`.
 - `AskUserQuestion`: to ask the user.
 - `Bash` with `scripts/changed-files.sh`: to find the files.
 - `Edit`: to change the code, only for `Implement`.
