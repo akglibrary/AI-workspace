@@ -17,6 +17,9 @@
 # Hide every error from the chat.
 exec 2>/dev/null
 
+# Add the user bin folder to PATH. Some apps (like VS Code) do not have it.
+export PATH="$HOME/.local/bin:$PATH"
+
 SELF="$(readlink -f "${BASH_SOURCE[0]}")"
 SPEAK_ARG="--speak"
 NOTIFY_ARG="--notify"
@@ -44,10 +47,21 @@ stop_speech() {
   stop_mode "$SPEAK_ARG"
 }
 
+# Take a lock, so two runs never stop and start the voice at the same time.
+# - Without it, two fast clicks start two voices that play together.
+# - The lock is held until this process ends.
+# - The background runs close this file (9>&-), so they never keep the lock.
+take_lock() {
+  mkdir -p "$CACHE"
+  exec 9>"$CACHE/lock"
+  flock -w 10 9
+}
+
 # ======================================================================
 # Stop mode
 # ======================================================================
 if [ "$1" = "--stop" ]; then
+  take_lock
   stop_speech
   exit 0
 fi
@@ -59,6 +73,7 @@ fi
 # ======================================================================
 if [ "$1" = "--replay" ]; then
   [ -f "$LAST" ] || exit 0
+  take_lock
   stop_speech
   SR_TEXT="$(jq -r '.text // empty' "$LAST")" \
   SR_ENGINE="$(jq -r '.engine // empty' "$LAST")" \
@@ -67,7 +82,7 @@ if [ "$1" = "--replay" ]; then
   SR_SPEED="$(jq -r '.speed // 0' "$LAST")" \
   SR_PAUSE="$(jq -r '.pause // 0.4' "$LAST")" \
   SR_TRANSLATE=false SR_REPLAY=1 SR_NOTIFY=false \
-    setsid bash "$SELF" "$SPEAK_ARG" </dev/null >/dev/null 2>&1 &
+    setsid bash "$SELF" "$SPEAK_ARG" </dev/null >/dev/null 2>&1 9>&- &
   exit 0
 fi
 
@@ -104,7 +119,7 @@ preview = os.environ.get("SR_PREVIEW", "")
 
 bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
 loop = GLib.MainLoop()
-state = {"id": 0, "last_click": 0.0}
+state = {"id": 0, "last_click": 0.0, "acted": {}}
 
 
 def show():
@@ -147,6 +162,12 @@ def on_signal(conn, sender, path, iface, name, params):
     if name == "ActionInvoked":
         # A button was clicked. Run it in the background.
         state["last_click"] = time.monotonic()
+        # Ignore the same button if it came less than 1 second ago.
+        # - This blocks a double click and a doubled desktop event.
+        now = time.monotonic()
+        if now - state["acted"].get(vals[1], -10.0) < 1:
+            return
+        state["acted"][vals[1]] = now
         if vals[1] in ("replay", "stop"):
             subprocess.Popen(["bash", self_path, "--" + vals[1]],
                              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
@@ -430,6 +451,9 @@ text=$(LC_ALL=C.UTF-8 bash -c 'printf "%s" "${1:0:$2}"' _ "$text" "$max_chars")
 
 # ---------- Stop the old speech ----------
 
+# Take the lock, so a replay click cannot start a voice in between.
+take_lock
+
 # Stop old speech, with its translation and player.
 stop_speech
 
@@ -446,6 +470,6 @@ SR_TEXT="$text" SR_ENGINE="$engine" SR_LANGUAGE="$language" \
 SR_TRANSLATE="$translate" \
 SR_VOICE="$voice" SR_SPEED="$speed" SR_PAUSE="$sentence_pause" \
 SR_NOTIFY="$replay_button" SR_REPLAY=0 \
-  setsid bash "$SELF" "$SPEAK_ARG" </dev/null >/dev/null 2>&1 &
+  setsid bash "$SELF" "$SPEAK_ARG" </dev/null >/dev/null 2>&1 9>&- &
 
 exit 0
