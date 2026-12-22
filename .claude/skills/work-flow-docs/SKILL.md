@@ -57,6 +57,11 @@ Create a missing folder. If a file exists, update it. Never make a second copy, 
 7. **Save the hashes** in `map.md`. A first run saves them earlier, as described in [second-run.md](second-run.md). Then write the new date at the top of `tech-debt.md` and `map.md`.
 8. **Report,** as described in "Final report".
 
+## Template copies
+
+- On each run, check that `template.md` in this skill's folder matches the master copy in `story/skills/work-flow-docs/template.md`, if that file exists.
+- If they differ, warn the user in the report.
+
 ## Truth rules
 
 - Write only what the code proves.

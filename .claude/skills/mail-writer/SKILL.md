@@ -50,7 +50,9 @@ There are six tones: formal, casual, friendly, assertive, apologetic and persuas
   - For the audience, the options are client, BA, manager and team.
   - For a fact, the options are "Use a placeholder" and "Leave it out". The user can type the fact in "Other".
 - If a word or line in the notes can mean two things and the mail would change, ask which one is right in the same call. Show the possible meanings as options.
-- Ask 4 questions at most, all in one call. Use placeholders for everything else that is missing.
+- Ask 4 questions at most, all in one call.
+- If anything is doubtful, ask before you write. Do not write until the user answers.
+- Use placeholders only for small details that do not change the meaning.
 - If the tone is known but the audience or a key fact is missing, ask only for that.
 - If the tool is not available, ask the same things in one short chat message and wait.
 - Do not ask a second time. If an answer is empty or unclear, use the tone that fits the audience, and placeholders for facts.

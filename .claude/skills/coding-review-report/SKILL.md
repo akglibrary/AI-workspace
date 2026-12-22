@@ -32,7 +32,7 @@ Every time, before anything else, ask one question with the AskUserQuestion tool
 |---|---|---|
 | `Implement` | Apply coding rules to the code. This changes files. | Follow "Implement" |
 | `Create Report` | Review the changed files and write a report | Follow "Create Report" |
-| `Read-Only Question Answer` | Get an answer in the chat. Nothing is changed. | Follow "Read-Only Question Answer" |
+| `Question only (no change)` | Get an answer in the chat. Nothing is changed. | Follow "Question only (no change)" |
 
 - Ask it even if the user typed text after the command. That text does not choose an option.
 - Never ask the user to choose a model.
@@ -107,7 +107,7 @@ Apply the rules that the user selects, in the place that the user chooses.
 
 If agents do the work, you do steps 1 to 5 and 7. The agents do only step 6. See "Work with agents".
 
-## Read-Only Question Answer
+## Question only (no change)
 
 The user wants only information.
 

@@ -192,7 +192,7 @@ Questions:
 
 - Change only the part the user asked for.
 - Show all three parts again, with the full new prompt.
-- Do not ask the same questions again.
+- Do not ask the same questions again in the same correction.
 
 ## Checks before the reply
 

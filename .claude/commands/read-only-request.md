@@ -57,7 +57,7 @@ If `Grep` or `Glob` is not available, use `grep` or `find` with `Bash`.
 
 ## Settings
 
-Copy `read-only-request/config.example.md` to the project root as `read-only-request.config.md`.
+The template is `.claude/commands/read-only-request/config.example.md`. Copy it to the project root as `read-only-request.config.md`.
 
 | Key | Meaning | Default |
 |---|---|---|
